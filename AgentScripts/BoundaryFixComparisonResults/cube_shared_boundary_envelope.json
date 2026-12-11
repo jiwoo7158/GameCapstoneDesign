@@ -1,0 +1,147 @@
+﻿{
+    "success":  true,
+    "command":  "command",
+    "data":  {
+                 "command":  "eval_file",
+                 "parameters":  {
+                                    "file":  "AgentScripts/CubeReconciledBoundaryReview.cs"
+                                },
+                 "result":  {
+                                "output":  null,
+                                "diagnostics":  [
+
+                                                ],
+                                "success":  true,
+                                "result":  [
+                                               {
+                                                   "planeCount":  2,
+                                                   "simplificationRatio":  0.0025,
+                                                   "bodyVertices":  59,
+                                                   "bodyTriangles":  44,
+                                                   "originalTrianglesBeforeReconcile":  34,
+                                                   "originalTrianglesAfter":  34,
+                                                   "interiorCapTriangles":  10,
+                                                   "bodyCapTriangles":  10,
+                                                   "insideOpen":  0,
+                                                   "open":  0,
+                                                   "capOpen":  0,
+                                                   "anyCovered":  0,
+                                                   "oppositeCovered":  0,
+                                                   "failures":  0,
+                                                   "recovered":  0,
+                                                   "triangulationFailed":  0,
+                                                   "bottomFaceArea":  1.0000000055879354,
+                                                   "gapProbeCoveringTriangles":  1,
+                                                   "examples":  [
+
+                                                                ]
+                                               },
+                                               {
+                                                   "planeCount":  12,
+                                                   "simplificationRatio":  0.0025,
+                                                   "bodyVertices":  205,
+                                                   "bodyTriangles":  256,
+                                                   "originalTrianglesBeforeReconcile":  220,
+                                                   "originalTrianglesAfter":  220,
+                                                   "interiorCapTriangles":  36,
+                                                   "bodyCapTriangles":  36,
+                                                   "insideOpen":  0,
+                                                   "open":  0,
+                                                   "capOpen":  0,
+                                                   "anyCovered":  0,
+                                                   "oppositeCovered":  0,
+                                                   "failures":  0,
+                                                   "recovered":  0,
+                                                   "triangulationFailed":  0,
+                                                   "bottomFaceArea":  0.999999991565346,
+                                                   "gapProbeCoveringTriangles":  1,
+                                                   "examples":  [
+
+                                                                ]
+                                               },
+                                               {
+                                                   "planeCount":  2,
+                                                   "simplificationRatio":  0,
+                                                   "bodyVertices":  59,
+                                                   "bodyTriangles":  44,
+                                                   "originalTrianglesBeforeReconcile":  34,
+                                                   "originalTrianglesAfter":  34,
+                                                   "interiorCapTriangles":  10,
+                                                   "bodyCapTriangles":  10,
+                                                   "insideOpen":  0,
+                                                   "open":  0,
+                                                   "capOpen":  0,
+                                                   "anyCovered":  0,
+                                                   "oppositeCovered":  0,
+                                                   "failures":  0,
+                                                   "recovered":  0,
+                                                   "triangulationFailed":  0,
+                                                   "bottomFaceArea":  1.0000000055879354,
+                                                   "gapProbeCoveringTriangles":  1,
+                                                   "examples":  [
+
+                                                                ]
+                                               },
+                                               {
+                                                   "planeCount":  12,
+                                                   "simplificationRatio":  0,
+                                                   "bodyVertices":  205,
+                                                   "bodyTriangles":  258,
+                                                   "originalTrianglesBeforeReconcile":  222,
+                                                   "originalTrianglesAfter":  222,
+                                                   "interiorCapTriangles":  36,
+                                                   "bodyCapTriangles":  36,
+                                                   "insideOpen":  0,
+                                                   "open":  0,
+                                                   "capOpen":  0,
+                                                   "anyCovered":  0,
+                                                   "oppositeCovered":  0,
+                                                   "failures":  0,
+                                                   "recovered":  0,
+                                                   "triangulationFailed":  0,
+                                                   "bottomFaceArea":  0.9999999920755727,
+                                                   "gapProbeCoveringTriangles":  1,
+                                                   "examples":  [
+
+                                                                ]
+                                               }
+                                           ]
+                            },
+                 "target":  {
+                                "host":  "127.0.0.1",
+                                "port":  7800,
+                                "projectPath":  "C:\\Users\\jiwoo\\UnityProject\\GameCapstoneDesign"
+                            }
+             },
+    "errors":  [
+
+               ],
+    "warnings":  [
+
+                 ],
+    "notifications":  [
+                          {
+                              "code":  "CLI_UPDATE_AVAILABLE",
+                              "message":  "새 버전의 Unity CLI를 사용할 수 있습니다: 1.0.0 → 1.0.1",
+                              "data":  {
+                                           "current":  "1.0.0",
+                                           "latest":  "1.0.1"
+                                       },
+                              "remediation":  {
+                                                  "command":  "unity self-update",
+                                                  "requiresUserApproval":  true
+                                              }
+                          },
+                          {
+                              "code":  "AGENT_PLUGIN_AVAILABLE",
+                              "message":  "AI 에이전트를 위한 팁: Codex용 Unity 플러그인은 Unity 프로젝트 작업에 필요한 스킬을 추가합니다. unity setup codex 을(를) 실행하기 전에 사용자에게 확인하세요.",
+                              "data":  {
+                                           "integration":  "codex"
+                                       },
+                              "remediation":  {
+                                                  "command":  "unity setup codex",
+                                                  "requiresUserApproval":  true
+                                              }
+                          }
+                      ]
+}

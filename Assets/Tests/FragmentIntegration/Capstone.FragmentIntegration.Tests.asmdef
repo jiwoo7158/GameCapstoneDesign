@@ -1,0 +1,7 @@
+{
+  "name": "Capstone.FragmentIntegration.Tests",
+  "references": ["Capstone.Fragments.Runtime", "RuntimeAssembly"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

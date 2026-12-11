@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aebf1a7a71239ce44a0747164dfb92df, type: 3}
+  m_Name: YBot_DamageProfile
+  m_EditorClassIdentifier: Capstone.CharacterDamage.Runtime::Capstone.CharacterDamage.BodyDamageProfile
+  thresholds:
+  - part: 0
+    damagedLoss: 0.05
+    destroyedLoss: 0.3
+  - part: 1
+    damagedLoss: 0.1
+    destroyedLoss: 0.5
+  - part: 2
+    damagedLoss: 0.1
+    destroyedLoss: 0.4
+  - part: 3
+    damagedLoss: 0.1
+    destroyedLoss: 0.4
+  - part: 4
+    damagedLoss: 0.1
+    destroyedLoss: 0.3
+  - part: 5
+    damagedLoss: 0.1
+    destroyedLoss: 0.3
+  - part: 6
+    damagedLoss: 0.05
+    destroyedLoss: 0.18
+  - part: 7
+    damagedLoss: 0.05
+    destroyedLoss: 0.18
+  - part: 8
+    damagedLoss: 0.2
+    destroyedLoss: 0.4
+  - part: 9
+    damagedLoss: 0.2
+    destroyedLoss: 0.4
+  criticalBoneLoss: 0.8
+  detachedBoneLoss: 0.9
+  severedBandMinShare: 0.08

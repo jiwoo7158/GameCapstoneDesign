@@ -1,0 +1,7 @@
+{
+    "name": "Capstone.Fragments.Editor",
+    "rootNamespace": "Capstone.Fragments.Editor",
+    "references": ["Capstone.Fragments.Runtime"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

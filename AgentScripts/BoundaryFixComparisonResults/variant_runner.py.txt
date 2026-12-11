@@ -1,0 +1,81 @@
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'Temp' / 'BoundaryFixComparison'
+SRC = ROOT / 'Packages/com.dgreenheck.openfracture/Runtime/Scripts/Fragment'
+CLI = r'C:\Users\jiwoo\AppData\Local\Unity\bin\unity.exe'
+NAMES = ['MeshSlicer.cs', 'FragmentData.cs', 'MeshSlicer.DeferredCaps.cs']
+OUT.mkdir(exist_ok=True)
+saved = {n: (SRC/n).read_bytes() for n in NAMES}
+for n, data in saved.items():
+    p = OUT / (n + '.current')
+    if p.exists() and p.read_bytes() != data:
+        raise RuntimeError('Existing current snapshot differs: ' + n)
+    p.write_bytes(data)
+
+def command(name, *args):
+    p = subprocess.run([CLI, 'command', name, *args, '--format', 'json'],
+        cwd=ROOT, capture_output=True, encoding='utf-8', timeout=340)
+    response = json.loads(p.stdout.lstrip('\ufeff'))
+    if not response.get('success'):
+        raise RuntimeError(json.dumps(response, ensure_ascii=True))
+    return response['data']['result']
+
+def compile():
+    command('recompile')
+    for _ in range(60):
+        time.sleep(2)
+        r = command('recompile_status')
+        if isinstance(r, str): r = json.loads(r)
+        if r.get('status') == 'completed':
+            if r.get('failed') or r.get('compilationFailed'): raise RuntimeError(str(r))
+            return
+    raise RuntimeError('Compile timed out')
+
+def make_variant(disable, scoped, ownership):
+    texts = {n: b.decode('utf-8-sig') for n,b in saved.items()}
+    if not disable:
+        n='MeshSlicer.cs'; s=texts[n]
+        marker='        if (!deferCaps)\r\n' if '\r\n' in s else '        if (!deferCaps)\n'
+        assert s.count(marker)==1
+        texts[n]=s.replace(marker, marker.replace('!deferCaps', 'true'))
+    if not scoped:
+        n='FragmentData.cs';s=texts[n]
+        assert s.count('            if (!affected) continue;')==1
+        texts[n]=s.replace('            if (!affected) continue;',
+            '            // Comparison baseline: clean every pending face, including unaffected faces.')
+    if not ownership:
+        n='MeshSlicer.DeferredCaps.cs';s=texts[n]
+        start=s.index('                // Vertices follow face.Normal')
+        end=s.index('\n            }\n            else if',start)
+        s=s[:start]+'''                if (above || !below) AddEdge(topEdges, i, next);
+                if (below) AddEdge(bottomEdges, i, next);'''+s[end:]
+        assert s.count('                if (cutEdges.Contains(key)) continue;')==1
+        s=s.replace('                if (cutEdges.Contains(key)) continue;',
+            '                // Comparison baseline: existing on-plane intervals are not excluded.')
+        texts[n]=s
+    return texts
+
+try:
+    current=json.loads((ROOT/'Temp/DeferredComparison_CurrentEnvelope.json').read_text(encoding='utf-8-sig'))
+    (OUT/'current.json').write_text(current['data']['result']['result'],encoding='utf-8')
+    for name, flags in [('before',(False,False,False)), ('disable_only',(True,False,False)),
+                        ('scope_only',(False,True,False)), ('ownership_only',(False,False,True))]:
+        print('Starting '+name,flush=True)
+        for n,s in make_variant(*flags).items():
+            with (SRC/n).open('w',encoding='utf-8',newline='') as f: f.write(s)
+        compile()
+        result=command('eval','--code','return TemporaryDeferredComparison.Run();','--timeout','300000')
+        if not result.get('success'): raise RuntimeError(str(result))
+        (OUT/(name+'.json')).write_text(result['result'],encoding='utf-8')
+        print('Completed '+name,flush=True)
+finally:
+    for n,b in saved.items(): (SRC/n).write_bytes(b)
+    print('Restored current production files byte-for-byte.',flush=True)
+    compile()
+    (OUT/'restoration.json').write_text(json.dumps({n:hashlib.sha256((SRC/n).read_bytes()).hexdigest()
+        for n in NAMES},indent=2),encoding='utf-8')

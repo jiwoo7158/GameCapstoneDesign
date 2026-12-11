@@ -1,0 +1,726 @@
+﻿{
+    "success":  true,
+    "command":  "command",
+    "data":  {
+                 "command":  "eval_file",
+                 "parameters":  {
+                                    "file":  "AgentScripts/CubeReconciledBoundaryReview.cs"
+                                },
+                 "result":  {
+                                "output":  null,
+                                "diagnostics":  [
+
+                                                ],
+                                "success":  true,
+                                "result":  [
+                                               {
+                                                   "planeCount":  2,
+                                                   "simplificationRatio":  0.0025,
+                                                   "bodyVertices":  59,
+                                                   "bodyTriangles":  42,
+                                                   "originalTrianglesBeforeReconcile":  32,
+                                                   "originalTrianglesAfter":  32,
+                                                   "interiorCapTriangles":  10,
+                                                   "bodyCapTriangles":  10,
+                                                   "insideOpen":  0,
+                                                   "open":  6,
+                                                   "capOpen":  2,
+                                                   "anyCovered":  6,
+                                                   "oppositeCovered":  6,
+                                                   "failures":  0,
+                                                   "recovered":  0,
+                                                   "triangulationFailed":  0,
+                                                   "bottomFaceArea":  1.0000000055879354,
+                                                   "gapProbeCoveringTriangles":  1,
+                                                   "examples":  [
+                                                                    {
+                                                                        "start":  "(-0.5, 0.5, 0.0883978)",
+                                                                        "end":  "(-0.5, -0.266187072, 0.266187072)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "0",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(-0.5, -0.266187072, 0.266187072)",
+                                                                                             "end":  "(-0.5, 0.244113535, 0.147774771)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(-0.5, 0.244113535, 0.147774771)",
+                                                                                             "end":  "(-0.5, 0.5, 0.0883978)",
+                                                                                             "sm":  1
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.5, -0.165919274, -0.165919274)",
+                                                                        "end":  "(0.5, 0.5, -0.320442021)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "0",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.5, -0.08266063, -0.185238957)",
+                                                                                             "end":  "(0.5, -0.165919274, -0.165919274)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.5, 0.5, -0.320442021)",
+                                                                                             "end":  "(0.5, -0.08266063, -0.185238957)",
+                                                                                             "sm":  1
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(-0.5, -0.266187072, 0.266187072)",
+                                                                        "end":  "(-0.5, 0.244113535, 0.147774771)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(-0.5, 0.5, 0.0883978)",
+                                                                                             "end":  "(-0.5, -0.266187072, 0.266187072)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.5, -0.08266063, -0.185238957)",
+                                                                        "end":  "(0.5, -0.165919274, -0.165919274)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.5, -0.165919274, -0.165919274)",
+                                                                                             "end":  "(0.5, 0.5, -0.320442021)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.5, 0.5, -0.320442021)",
+                                                                        "end":  "(0.5, -0.08266063, -0.185238957)",
+                                                                        "sm":  1,
+                                                                        "originalParts":  "",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.5, -0.165919274, -0.165919274)",
+                                                                                             "end":  "(0.5, 0.5, -0.320442021)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(-0.5, 0.244113535, 0.147774771)",
+                                                                        "end":  "(-0.5, 0.5, 0.0883978)",
+                                                                        "sm":  1,
+                                                                        "originalParts":  "",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(-0.5, 0.5, 0.0883978)",
+                                                                                             "end":  "(-0.5, -0.266187072, 0.266187072)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    }
+                                                                ]
+                                               },
+                                               {
+                                                   "planeCount":  12,
+                                                   "simplificationRatio":  0.0025,
+                                                   "bodyVertices":  204,
+                                                   "bodyTriangles":  232,
+                                                   "originalTrianglesBeforeReconcile":  196,
+                                                   "originalTrianglesAfter":  196,
+                                                   "interiorCapTriangles":  36,
+                                                   "bodyCapTriangles":  36,
+                                                   "insideOpen":  0,
+                                                   "open":  62,
+                                                   "capOpen":  0,
+                                                   "anyCovered":  59,
+                                                   "oppositeCovered":  59,
+                                                   "failures":  0,
+                                                   "recovered":  0,
+                                                   "triangulationFailed":  0,
+                                                   "bottomFaceArea":  0.999834190331967,
+                                                   "gapProbeCoveringTriangles":  0,
+                                                   "examples":  [
+                                                                    {
+                                                                        "start":  "(0.35, 0.5, -0.5)",
+                                                                        "end":  "(0.35, 0.5, 0.35)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "0",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, 0.35)",
+                                                                                             "end":  "(0.35, 0.5, 0.113721885)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, -0.481733739)",
+                                                                                             "end":  "(0.35, 0.5, -0.5)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, -0.254289865)",
+                                                                                             "end":  "(0.35, 0.5, -0.481733739)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, -0.113721915)",
+                                                                                             "end":  "(0.35, 0.5, -0.254289865)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, 0.113721885)",
+                                                                                             "end":  "(0.35, 0.5, -0.113721915)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.350000024, -0.5, 0.5)",
+                                                                        "end":  "(0.35, -0.5, -0.35)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "0",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.350000024, -0.5, 0.1137219)",
+                                                                                             "end":  "(0.350000024, -0.5, 0.5)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, -0.5, -0.35)",
+                                                                                             "end":  "(0.35, -0.5, -0.254289865)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, -0.5, -0.254289865)",
+                                                                                             "end":  "(0.35, -0.5, -0.113721907)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, -0.5, -0.113721907)",
+                                                                                             "end":  "(0.350000024, -0.5, 0.1137219)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.35, -0.5, -0.35)",
+                                                                        "end":  "(0.35, -0.5, -0.5)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "0",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.35, -0.5, -0.5)",
+                                                                                             "end":  "(0.35, -0.5, -0.481733739)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, -0.5, -0.481733739)",
+                                                                                             "end":  "(0.35, -0.5, -0.35)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.35, 0.5, 0.35)",
+                                                                        "end":  "(0.35, 0.5, 0.113721885)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, -0.5)",
+                                                                                             "end":  "(0.35, 0.5, 0.35)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.2505723, 0.5, 0.2505723)",
+                                                                        "end":  "(0.15308696, 0.5, 0.384749353)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.15308696, 0.5, 0.384749353)",
+                                                                                             "end":  "(0.216311812, 0.5, 0.2977278)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.216311812, 0.5, 0.2977278)",
+                                                                                             "end":  "(0.2505723, 0.5, 0.2505723)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.06935252, -0.5, 0.5)",
+                                                                        "end":  "(0.350000024, -0.5, 0.1137219)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.2163119, -0.5, 0.2977278)",
+                                                                                             "end":  "(0.06935252, -0.5, 0.5)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.350000024, -0.5, 0.1137219)",
+                                                                                             "end":  "(0.2163119, -0.5, 0.2977278)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.350000024, -0.5, 0.1137219)",
+                                                                        "end":  "(0.350000024, -0.5, 0.5)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.350000024, -0.5, 0.5)",
+                                                                                             "end":  "(0.35, -0.5, -0.35)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.216311812, 0.5, 0.2977278)",
+                                                                        "end":  "(-0.294733435, 0.5, 0.4637765)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "2",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(-0.294733435, 0.5, 0.4637765)",
+                                                                                             "end":  "(2.18216E-08, 0.5, 0.368011773)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(2.18216E-08, 0.5, 0.368011773)",
+                                                                                             "end":  "(0.216311812, 0.5, 0.2977278)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(-0.224031344, -0.5, 0.2952196)",
+                                                                        "end":  "(1.31015483E-08, -0.5, 0.368011773)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "3",
+                                                                        "covered":  false,
+                                                                        "opposed":  false,
+                                                                        "overlaps":  [
+
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(-0.217719659, -0.5, 0.2957902)",
+                                                                        "end":  "(-0.224031344, -0.5, 0.2952196)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "4",
+                                                                        "covered":  false,
+                                                                        "opposed":  false,
+                                                                        "overlaps":  [
+
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(1.31015483E-08, -0.5, 0.368011773)",
+                                                                        "end":  "(-0.217719659, -0.5, 0.2957902)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "11",
+                                                                        "covered":  false,
+                                                                        "opposed":  false,
+                                                                        "overlaps":  [
+
+                                                                                     ]
+                                                                    }
+                                                                ]
+                                               },
+                                               {
+                                                   "planeCount":  2,
+                                                   "simplificationRatio":  0,
+                                                   "bodyVertices":  59,
+                                                   "bodyTriangles":  42,
+                                                   "originalTrianglesBeforeReconcile":  32,
+                                                   "originalTrianglesAfter":  32,
+                                                   "interiorCapTriangles":  10,
+                                                   "bodyCapTriangles":  10,
+                                                   "insideOpen":  0,
+                                                   "open":  6,
+                                                   "capOpen":  2,
+                                                   "anyCovered":  6,
+                                                   "oppositeCovered":  6,
+                                                   "failures":  0,
+                                                   "recovered":  0,
+                                                   "triangulationFailed":  0,
+                                                   "bottomFaceArea":  1.0000000055879354,
+                                                   "gapProbeCoveringTriangles":  1,
+                                                   "examples":  [
+                                                                    {
+                                                                        "start":  "(-0.5, 0.5, 0.0883978)",
+                                                                        "end":  "(-0.5, -0.266187072, 0.266187072)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "0",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(-0.5, -0.266187072, 0.266187072)",
+                                                                                             "end":  "(-0.5, 0.244113535, 0.147774771)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(-0.5, 0.244113535, 0.147774771)",
+                                                                                             "end":  "(-0.5, 0.5, 0.0883978)",
+                                                                                             "sm":  1
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.5, -0.165919274, -0.165919274)",
+                                                                        "end":  "(0.5, 0.5, -0.320442021)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "0",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.5, -0.08266063, -0.185238957)",
+                                                                                             "end":  "(0.5, -0.165919274, -0.165919274)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.5, 0.5, -0.320442021)",
+                                                                                             "end":  "(0.5, -0.08266063, -0.185238957)",
+                                                                                             "sm":  1
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(-0.5, -0.266187072, 0.266187072)",
+                                                                        "end":  "(-0.5, 0.244113535, 0.147774771)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(-0.5, 0.5, 0.0883978)",
+                                                                                             "end":  "(-0.5, -0.266187072, 0.266187072)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.5, -0.08266063, -0.185238957)",
+                                                                        "end":  "(0.5, -0.165919274, -0.165919274)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.5, -0.165919274, -0.165919274)",
+                                                                                             "end":  "(0.5, 0.5, -0.320442021)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.5, 0.5, -0.320442021)",
+                                                                        "end":  "(0.5, -0.08266063, -0.185238957)",
+                                                                        "sm":  1,
+                                                                        "originalParts":  "",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.5, -0.165919274, -0.165919274)",
+                                                                                             "end":  "(0.5, 0.5, -0.320442021)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(-0.5, 0.244113535, 0.147774771)",
+                                                                        "end":  "(-0.5, 0.5, 0.0883978)",
+                                                                        "sm":  1,
+                                                                        "originalParts":  "",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(-0.5, 0.5, 0.0883978)",
+                                                                                             "end":  "(-0.5, -0.266187072, 0.266187072)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    }
+                                                                ]
+                                               },
+                                               {
+                                                   "planeCount":  12,
+                                                   "simplificationRatio":  0,
+                                                   "bodyVertices":  205,
+                                                   "bodyTriangles":  234,
+                                                   "originalTrianglesBeforeReconcile":  198,
+                                                   "originalTrianglesAfter":  198,
+                                                   "interiorCapTriangles":  36,
+                                                   "bodyCapTriangles":  36,
+                                                   "insideOpen":  0,
+                                                   "open":  62,
+                                                   "capOpen":  0,
+                                                   "anyCovered":  62,
+                                                   "oppositeCovered":  62,
+                                                   "failures":  0,
+                                                   "recovered":  0,
+                                                   "triangulationFailed":  0,
+                                                   "bottomFaceArea":  0.99999999699412,
+                                                   "gapProbeCoveringTriangles":  1,
+                                                   "examples":  [
+                                                                    {
+                                                                        "start":  "(0.35, 0.5, -0.5)",
+                                                                        "end":  "(0.35, 0.5, 0.35)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "0",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, 0.35)",
+                                                                                             "end":  "(0.35, 0.5, 0.113721885)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, -0.481733739)",
+                                                                                             "end":  "(0.35, 0.5, -0.5)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, -0.254289865)",
+                                                                                             "end":  "(0.35, 0.5, -0.481733739)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, -0.113721915)",
+                                                                                             "end":  "(0.35, 0.5, -0.254289865)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, 0.113721885)",
+                                                                                             "end":  "(0.35, 0.5, -0.113721915)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.350000024, -0.5, 0.5)",
+                                                                        "end":  "(0.35, -0.5, -0.35)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "0",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.350000024, -0.5, 0.1137219)",
+                                                                                             "end":  "(0.350000024, -0.5, 0.5)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, -0.5, -0.35)",
+                                                                                             "end":  "(0.35, -0.5, -0.254289865)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, -0.5, -0.254289865)",
+                                                                                             "end":  "(0.35, -0.5, -0.113721907)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, -0.5, -0.113721907)",
+                                                                                             "end":  "(0.350000024, -0.5, 0.1137219)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.35, -0.5, -0.35)",
+                                                                        "end":  "(0.35, -0.5, -0.5)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "0",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.35, -0.5, -0.5)",
+                                                                                             "end":  "(0.35, -0.5, -0.481733739)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.35, -0.5, -0.481733739)",
+                                                                                             "end":  "(0.35, -0.5, -0.35)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.35, 0.5, 0.35)",
+                                                                        "end":  "(0.35, 0.5, 0.113721885)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.35, 0.5, -0.5)",
+                                                                                             "end":  "(0.35, 0.5, 0.35)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.2505723, 0.5, 0.2505723)",
+                                                                        "end":  "(0.15308696, 0.5, 0.384749353)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.15308696, 0.5, 0.384749353)",
+                                                                                             "end":  "(0.216311812, 0.5, 0.2977278)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.216311812, 0.5, 0.2977278)",
+                                                                                             "end":  "(0.2505723, 0.5, 0.2505723)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.06935252, -0.5, 0.5)",
+                                                                        "end":  "(0.350000024, -0.5, 0.1137219)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.2163119, -0.5, 0.2977278)",
+                                                                                             "end":  "(0.06935252, -0.5, 0.5)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(0.350000024, -0.5, 0.1137219)",
+                                                                                             "end":  "(0.2163119, -0.5, 0.2977278)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.350000024, -0.5, 0.1137219)",
+                                                                        "end":  "(0.350000024, -0.5, 0.5)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "1",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(0.350000024, -0.5, 0.5)",
+                                                                                             "end":  "(0.35, -0.5, -0.35)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    },
+                                                                    {
+                                                                        "start":  "(0.216311812, 0.5, 0.2977278)",
+                                                                        "end":  "(-0.294733435, 0.5, 0.4637765)",
+                                                                        "sm":  0,
+                                                                        "originalParts":  "2",
+                                                                        "covered":  true,
+                                                                        "opposed":  true,
+                                                                        "overlaps":  [
+                                                                                         {
+                                                                                             "start":  "(-0.294733435, 0.5, 0.4637765)",
+                                                                                             "end":  "(2.18216E-08, 0.5, 0.368011773)",
+                                                                                             "sm":  0
+                                                                                         },
+                                                                                         {
+                                                                                             "start":  "(2.18216E-08, 0.5, 0.368011773)",
+                                                                                             "end":  "(0.216311812, 0.5, 0.2977278)",
+                                                                                             "sm":  0
+                                                                                         }
+                                                                                     ]
+                                                                    }
+                                                                ]
+                                               }
+                                           ]
+                            },
+                 "target":  {
+                                "host":  "127.0.0.1",
+                                "port":  7800,
+                                "projectPath":  "C:\\Users\\jiwoo\\UnityProject\\GameCapstoneDesign"
+                            }
+             },
+    "errors":  [
+
+               ],
+    "warnings":  [
+
+                 ],
+    "notifications":  [
+                          {
+                              "code":  "CLI_UPDATE_AVAILABLE",
+                              "message":  "새 버전의 Unity CLI를 사용할 수 있습니다: 1.0.0 → 1.0.1",
+                              "data":  {
+                                           "current":  "1.0.0",
+                                           "latest":  "1.0.1"
+                                       },
+                              "remediation":  {
+                                                  "command":  "unity self-update",
+                                                  "requiresUserApproval":  true
+                                              }
+                          },
+                          {
+                              "code":  "AGENT_PLUGIN_AVAILABLE",
+                              "message":  "AI 에이전트를 위한 팁: Codex용 Unity 플러그인은 Unity 프로젝트 작업에 필요한 스킬을 추가합니다. unity setup codex 을(를) 실행하기 전에 사용자에게 확인하세요.",
+                              "data":  {
+                                           "integration":  "codex"
+                                       },
+                              "remediation":  {
+                                                  "command":  "unity setup codex",
+                                                  "requiresUserApproval":  true
+                                              }
+                          }
+                      ]
+}

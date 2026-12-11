@@ -5,9 +5,15 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 0
+    path: Assets/Scenes/FragmentTest.unity
+    guid: 2c5b5b7b7ca88934abb67fc8cd62c0e9
+  - enabled: 1
+    path: Assets/Scenes/FragmentProjectileIntegrationTest.unity
+    guid: 84a984d194632ff4e8f2f4ac22d584c7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -1,0 +1,188 @@
+{
+  "status": "completed",
+  "duration": 0.44,
+  "summary": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "CutBoundaryLoopTests.CoplanarPatch_SeamCopiesDoNotEmitItsInternalDiagonal(False)",
+      "Status": "Passed",
+      "Duration": 0.0431202,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.CoplanarPatch_SeamCopiesDoNotEmitItsInternalDiagonal(True)",
+      "Status": "Passed",
+      "Duration": 0.000299,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_BranchedComponentKeepsExistingDirectedLoops",
+      "Status": "Passed",
+      "Duration": 0.0055451,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_BranchOrderAndDirectionDoNotDiscardItsCycles(False)",
+      "Status": "Passed",
+      "Duration": 0.0063827,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_BranchOrderAndDirectionDoNotDiscardItsCycles(True)",
+      "Status": "Passed",
+      "Duration": 0.0002976,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_IndependentClosedLoopSurvivesOpenComponent",
+      "Status": "Passed",
+      "Duration": 0.0007614,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_MixedConstraintDirectionsFormSameClosedLoop",
+      "Status": "Passed",
+      "Duration": 0.0010957,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_RecoveryRequiresEvidenceAndTheSameSimpleLoopValidation(False)",
+      "Status": "Passed",
+      "Duration": 0.0011562,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_RecoveryRequiresEvidenceAndTheSameSimpleLoopValidation(True)",
+      "Status": "Passed",
+      "Duration": 0.000148,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_SelfIntersectingDegreeTwoComponentIsRejected",
+      "Status": "Passed",
+      "Duration": 0.0004793,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_SimpleOpenChainDoesNotInventClosingEdge",
+      "Status": "Passed",
+      "Duration": 0.0004835,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_SmallNormalLoopIsNotAnAbsoluteAreaDegeneracy(0.0001f,0.0f)",
+      "Status": "Passed",
+      "Duration": 0.0006445,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_SmallNormalLoopIsNotAnAbsoluteAreaDegeneracy(1E-06.0f,0.0f)",
+      "Status": "Passed",
+      "Duration": 0.0001044,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.ExtractClosedLoops_SmallNormalLoopIsNotAnAbsoluteAreaDegeneracy(0.001f,1000.0f)",
+      "Status": "Passed",
+      "Duration": 0.000109,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.RecoverySourceFace_RequiresFiniteOriginalCapAndRimEndpoints",
+      "Status": "Passed",
+      "Duration": 0.0023911,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.SegmentsIntersect_DegenerateSegmentIsHandledAsPoint",
+      "Status": "Passed",
+      "Duration": 0.0010897,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.SegmentsIntersect_EndpointTouchAndCollinearOverlapRemainDetected",
+      "Status": "Passed",
+      "Duration": 0.000236,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.SegmentsIntersect_GuardProperCrossingRemainsDetected",
+      "Status": "Passed",
+      "Duration": 0.0005042,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.SegmentsIntersect_NearDiagonalOutsideToleranceIsNotTouching",
+      "Status": "Passed",
+      "Duration": 0.0001676,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.SegmentsIntersect_ProperCrossingIsStableAcrossScale(1.0f,1.414214E-06f)",
+      "Status": "Passed",
+      "Duration": 0.0001897,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.SegmentsIntersect_ProperCrossingIsStableAcrossScale(0.001f,1E-07.0f)",
+      "Status": "Passed",
+      "Duration": 9.06E-05,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.SegmentsIntersect_ProperCrossingIsStableAcrossScale(0.0001f,1E-07.0f)",
+      "Status": "Passed",
+      "Duration": 8.63E-05,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.SegmentsIntersect_SeparatedParallelSegmentsDoNotIntersect",
+      "Status": "Passed",
+      "Duration": 0.0001384,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.Slice_DisconnectedCutLoopsAreTriangulatedIndependently",
+      "Status": "Passed",
+      "Duration": 0.0088007,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "CutBoundaryLoopTests.TriangulateOrderedBoundary_DoesNotBuildSingleCornerFan",
+      "Status": "Passed",
+      "Duration": 0.0005597,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

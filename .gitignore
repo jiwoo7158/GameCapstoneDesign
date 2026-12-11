@@ -1,0 +1,46 @@
+# Unity-generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/MemoryCaptures/
+
+# Local version-control, editor and backup state
+/.plastic/
+/.codex/
+/.vscode/
+/.vs/
+/.idea/
+/SourceBackups/
+
+# Generated IDE files
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.tmp
+*.private
+*.private.meta
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Profiler recordings and analysis files; original local files are retained
+/ProfilerCaptures/
+/ProfileAnalyzer/
+/Assets/Kim/pData/
+/Assets/Kim/pData.meta
+
+# Local-only captured fragment layout (369 fragments, 738 meshes)
+/Assets/FragmentLayout_1125_123919.asset
+/Assets/FragmentLayout_1125_123919.asset.meta

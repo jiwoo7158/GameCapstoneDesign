@@ -1,0 +1,244 @@
+{
+  "status": "completed",
+  "duration": 0.41,
+  "summary": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "FragmentDataTests.AddCutFaceVertex",
+      "Status": "Passed",
+      "Duration": 0.0149396,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.AddMappedTriangle",
+      "Status": "Passed",
+      "Duration": 0.0009726,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.AddMappedVertex",
+      "Status": "Passed",
+      "Duration": 0.0005823,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.AddTriangle",
+      "Status": "Passed",
+      "Duration": 0.0002192,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.DeferredCage_ClipsPolygonsWithoutIntermediateCapTriangles(2)",
+      "Status": "Passed",
+      "Duration": 0.0454213,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.DeferredCage_ClipsPolygonsWithoutIntermediateCapTriangles(12)",
+      "Status": "Passed",
+      "Duration": 0.0548216,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.DeferredCage_ConcaveFaceCanSplitIntoSeparatePolygons",
+      "Status": "Passed",
+      "Duration": 0.0009149,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.DeferredCage_PreservesSkinningAndPreviouslyCommittedCutSurface",
+      "Status": "Passed",
+      "Duration": 0.0072214,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.EmptyInit",
+      "Status": "Passed",
+      "Duration": 0.0002822,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.MeshInit",
+      "Status": "Passed",
+      "Duration": 0.0008581,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.MeshInitNormalizesPreviousCutSlotsIntoOneDedicatedSlot",
+      "Status": "Passed",
+      "Duration": 0.0032999,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.MeshInitPreservesEveryOriginalSubMeshAndAppendsOneCutSlot",
+      "Status": "Passed",
+      "Duration": 0.000635,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.MeshInitStoresSkinningData",
+      "Status": "Passed",
+      "Duration": 0.0011223,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.SequentialSlice_ClosedCubeDoesNotRecoverSurfaceCapJunctions",
+      "Status": "Passed",
+      "Duration": 0.0014734,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.SequentialSlice_ClosedCubeThroughTwelvePlaneCageRemainsClosed",
+      "Status": "Passed",
+      "Duration": 0.0502176,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.SimplifyConnectedCutBoundary_CollapsesShortEdgeOnBothSurfaceHalves",
+      "Status": "Passed",
+      "Duration": 0.001262,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.Slice_DoesNotCarryUnreferencedSourceVerticesIntoEitherResult",
+      "Status": "Passed",
+      "Duration": 0.0012931,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.SliceInterpolatesBoneWeightsForCutVertices",
+      "Status": "Passed",
+      "Duration": 0.0014143,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.SliceProcessesAllOriginalSubMeshesWithoutChangingTheirSlots",
+      "Status": "Passed",
+      "Duration": 0.0005516,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.SliceTracksOriginalAndPairedCutSurfaceProvenance",
+      "Status": "Passed",
+      "Duration": 0.0014631,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.ToMesh",
+      "Status": "Passed",
+      "Duration": 0.0003996,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.ToMeshPreservesSkinningData",
+      "Status": "Passed",
+      "Duration": 0.0005584,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.WeldCutFaceVertices_AllVerticesUnique",
+      "Status": "Passed",
+      "Duration": 0.0002283,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.WeldCutFaceVertices_CollapsesNearZeroConstraintAfterSourceRepresentativesAreChosen",
+      "Status": "Passed",
+      "Duration": 0.0004762,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.WeldCutFaceVertices_DegenerateCutEdgeIsRemoved",
+      "Status": "Passed",
+      "Duration": 0.0002649,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.WeldCutFaceVertices_DifferentValidSourcesDoNotMergeByPositionAlone",
+      "Status": "Passed",
+      "Duration": 0.0002389,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.WeldCutFaceVertices_GreaterThanEpsilon",
+      "Status": "Passed",
+      "Duration": 0.0004209,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.WeldCutFaceVertices_KeepsSameEdgeOnDifferentCagePlanes",
+      "Status": "Passed",
+      "Duration": 0.0002086,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.WeldCutFaceVertices_LessThanEpsilon",
+      "Status": "Passed",
+      "Duration": 0.0002572,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.WeldCutFaceVertices_MergesSharedOriginalSurfaceAndPriorCapEndpoint",
+      "Status": "Passed",
+      "Duration": 0.0003864,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.WeldCutFaceVertices_OneDuplicateVertex",
+      "Status": "Passed",
+      "Duration": 0.0002176,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.WeldCutFaceVertices_SameSourceEdgeOverridesSmallPositionDifference",
+      "Status": "Passed",
+      "Duration": 0.0002522,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "FragmentDataTests.WeldCutFaceVertices_UsesCurrentPosePositionForSharedCutEndpoint",
+      "Status": "Passed",
+      "Duration": 0.0002606,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "status": "completed",
+  "duration": 0.12,
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "ConstrainedTriangulatorTests.ConcaveBoundary_DiscardsTrianglesOutsideCutRegion",
+      "Status": "Passed",
+      "Duration": 0.0089038,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "ConstrainedTriangulatorTests.ConstraintDirection_DoesNotChangeFilledRegion",
+      "Status": "Passed",
+      "Duration": 0.0004121,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "ConstrainedTriangulatorTests.ConstraintThroughExistingVertex_UsesConformingSubsegments",
+      "Status": "Passed",
+      "Duration": 0.0004882,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "ConstrainedTriangulatorTests.CrossingConstraintsWithoutIntersectionVertex_ReturnFailure",
+      "Status": "Passed",
+      "Duration": 0.0028122,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "ConstrainedTriangulatorTests.TestEmptyInputPoints",
+      "Status": "Passed",
+      "Duration": 0.0001278,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "ConstrainedTriangulatorTests.TestLessThanThreeInputPoints",
+      "Status": "Passed",
+      "Duration": 0.0001662,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "ConstrainedTriangulatorTests.TestNullConstraints",
+      "Status": "Passed",
+      "Duration": 0.0001154,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "ConstrainedTriangulatorTests.TestNullInputPoints",
+      "Status": "Passed",
+      "Duration": 0.0001137,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "ConstrainedTriangulatorTests.TestUnconstrainedConvexPolygons",
+      "Status": "Passed",
+      "Duration": 0.0012327,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

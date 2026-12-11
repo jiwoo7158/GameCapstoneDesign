@@ -1,0 +1,6 @@
+{
+    "name": "Capstone.CharacterDamage.Runtime",
+    "rootNamespace": "Capstone.CharacterDamage",
+    "references": [],
+    "autoReferenced": true
+}

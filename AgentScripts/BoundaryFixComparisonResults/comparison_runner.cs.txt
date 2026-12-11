@@ -1,0 +1,205 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+// Temporary comparison runner. Removed when the comparison finishes.
+public static class TemporaryDeferredComparison
+{
+    [Serializable] public class Metric
+    {
+        public string name;
+        public int vertices, triangles, capVertices, capTriangles, openEdges, capOpenEdges, nonManifold;
+        public int pendingFaces, pendingVertices, open, branched, invalid, selfCrossDetails, triangulationFailed, recovered;
+        public int generatedLoops, inputBoundaryVertices, outputBoundaryVertices;
+        public float pendingArea;
+        public bool succeeded = true;
+        public string detail;
+    }
+    [Serializable] public class Output { public List<Metric> rows = new List<Metric>(); public string input; }
+    static readonly BindingFlags PrivateStatic = BindingFlags.NonPublic | BindingFlags.Static;
+    static Output output;
+
+    public static string Run()
+    {
+        output = new Output();
+        var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        cube.hideFlags = HideFlags.HideAndDontSave;
+        try
+        {
+            Sweep("Cube2", cube.GetComponent<MeshFilter>().sharedMesh, new List<Plane> {
+                new Plane(new Vector3(.37f,.21f,.905f).normalized, Vector3.zero),
+                new Plane(new Vector3(-.4226442f,-.6542734f,-.62713486f).normalized,
+                    new Vector3(.0173578225f,.0268707369f,.02575617f)) });
+            Sweep("Cube12", cube.GetComponent<MeshFilter>().sharedMesh, Cage(Vector3.zero, .35f, .35f));
+            Concave(1f); Concave(2f); SnapScope();
+            var guard = Object.FindObjectsByType<SkinnedMeshRenderer>(FindObjectsInactive.Include,
+                FindObjectsSortMode.None).First(r => r.sharedMesh != null && r.sharedMesh.name == "Guard02");
+            output.input = guard.sharedMesh.name + ":" + guard.sharedMesh.vertexCount + ":" +
+                guard.sharedMesh.triangles.Length / 3 + ":" + guard.transform.localToWorldMatrix;
+            output.rows.Add(Measure("GuardSource", guard.sharedMesh, 1));
+            // Fixed renderer-local 12-plane comparison cages, not a reconstruction
+            // of an earlier user's projectile or of the procedural cage builder.
+            Vector3[] centers = { new Vector3(0,1.35f,.08f), new Vector3(.12f,1.34f,.09f),
+                new Vector3(-.12f,1.33f,.09f) };
+            Sweep("GuardCageSingle", guard.sharedMesh, Cage(centers[0], .22f, .28f));
+            GuardRuntime(guard, centers);
+            return JsonUtility.ToJson(output, true);
+        }
+        finally { Object.DestroyImmediate(cube); }
+    }
+
+    static List<Plane> Cage(Vector3 center, float radius, float depth)
+    {
+        var result = new List<Plane>();
+        for (int i = 0; i < 10; i++) {
+            float angle = i * Mathf.PI * 2f / 10f;
+            var n = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0);
+            result.Add(new Plane(n, center + n * radius));
+        }
+        result.Add(new Plane(Vector3.forward, center + Vector3.forward * depth));
+        result.Add(new Plane(Vector3.back, center + Vector3.back * depth));
+        return result;
+    }
+
+    static void Accumulate(Metric m, CutBoundaryDiagnostics d)
+    {
+        m.open += d.OpenComponentCount; m.branched += d.BranchedComponentCount;
+        m.invalid += d.InvalidTopologyCount; m.triangulationFailed += d.TriangulationFailureCount;
+        m.recovered += d.RecoveredLoopCount; m.generatedLoops += d.ValidLoopCount;
+        m.inputBoundaryVertices += d.InputCutVertexCount; m.outputBoundaryVertices += d.WeldedCutVertexCount;
+        m.selfCrossDetails += d.Details.Count(s => s.Contains("intersect ("));
+        if (d.HasFailure) m.detail += " | " + string.Join(" / ", d.Details);
+    }
+    static void Pending(Metric m, FragmentData f)
+    {
+        m.pendingFaces = f.DeferredCutFaces.Count;
+        foreach (var p in f.DeferredCutFaces) {
+            m.pendingVertices += p.Vertices.Count;
+            Vector3 sum = Vector3.zero, start = p.Vertices[0].slicePosition;
+            for (int i = 0; i < p.Vertices.Count; i++) sum += Vector3.Cross(
+                p.Vertices[i].slicePosition-start, p.Vertices[(i+1)%p.Vertices.Count].slicePosition-start);
+            m.pendingArea += sum.magnitude * .5f;
+        }
+    }
+    static void Sweep(string name, Mesh mesh, List<Plane> planes)
+    {
+        var current = new FragmentData(mesh, 1);
+        var preserved = new List<FragmentData>();
+        var total = new Metric { name = name + "/total" };
+        for (int i = 0; i < planes.Count; i++) {
+            var plane = planes[i];
+            var d = MeshSlicer.SliceCageWithResult(current, plane.normal,
+                plane.ClosestPointOnPlane(Vector3.zero), Vector2.one, Vector2.zero,
+                700, i, out var above, out var below, true, .0025f).Diagnostics;
+            var row = new Metric { name = name + "/plane" + i };
+            Pending(row, below); Accumulate(row, d); output.rows.Add(row); Accumulate(total,d);
+            preserved.Add(above); current = below;
+        }
+        var pending = new Metric { name = name + "/pending" }; Pending(pending,current); output.rows.Add(pending);
+        Accumulate(total, MeshSlicer.TriangulateDeferredCutFaces(current, Vector2.one, Vector2.zero));
+        output.rows.Add(total);
+        var insideMesh = current.ToMesh();
+        try { output.rows.Add(Measure(name + "/interior", insideMesh, 1)); }
+        finally { Object.DestroyImmediate(insideMesh); }
+        var body = GeometryReconciler.ReconcileBody(preserved,current);
+        if (body != null) {
+            var bodyMesh = body.ToMesh();
+            try { output.rows.Add(Measure(name + "/body",bodyMesh,1)); }
+            finally { Object.DestroyImmediate(bodyMesh); }
+        }
+    }
+    static DeferredCutFace Face(Vector3[] points, int loop)
+    {
+        return new DeferredCutFace(points.Select(p => new MeshVertex(p,Vector3.forward,Vector2.zero)).ToList(),
+            Vector3.forward, TriangleProvenance.Cut(701,0,0,loop,FragmentSliceSide.Bottom),false);
+    }
+    static void Concave(float height)
+    {
+        var f = new FragmentData(0,0);
+        f.DeferredCutFaces.Add(Face(new[] { new Vector3(0,0,0), new Vector3(3,0,0), new Vector3(3,3,0),
+            new Vector3(2,3,0), new Vector3(2,1,0), new Vector3(1,1,0), new Vector3(1,3,0), new Vector3(0,3,0) },0));
+        var d = MeshSlicer.SliceCageWithResult(f,Vector3.up,Vector3.up*height,Vector2.one,Vector2.zero,
+            701,1,out var top,out var bottom,true,.0025f).Diagnostics;
+        foreach (var item in new[] { ("top",top),("bottom",bottom) }) {
+            var m = new Metric { name = "Concave" + height + "/" + item.Item1 };
+            Pending(m,item.Item2); Accumulate(m,d);
+            Accumulate(m,MeshSlicer.TriangulateDeferredCutFaces(item.Item2,Vector2.one,Vector2.zero));
+            var mesh=item.Item2.ToMesh();
+            try {
+                var measured=Measure(m.name+"/mesh",mesh,1); output.rows.Add(measured);
+            } finally { Object.DestroyImmediate(mesh); }
+            output.rows.Add(m);
+        }
+    }
+    static void SnapScope()
+    {
+        var f = new FragmentData(0,0);
+        f.DeferredCutFaces.Add(Face(new[]{new Vector3(0,0,0),new Vector3(.001f,0,0),new Vector3(0,1,0)},0));
+        f.DeferredCutFaces.Add(Face(new[]{new Vector3(10,0,0),new Vector3(10.000005f,0,0),new Vector3(10,1,0)},1));
+        typeof(FragmentData).GetMethod("SnapSurfaceVertex",BindingFlags.Instance|BindingFlags.NonPublic)
+            .Invoke(f,new object[]{new MeshVertex(new Vector3(.001f,0,0),Vector3.forward,Vector2.zero),
+                new MeshVertex(Vector3.zero,Vector3.forward,Vector2.zero)});
+        var m = new Metric {name="SnapScope/unrelatedThinFace", detail="Input: 2 faces; affected face collapses legitimately; unrelated face must survive."};
+        Pending(m,f); Accumulate(m,MeshSlicer.TriangulateDeferredCutFaces(f,Vector2.one,Vector2.zero));
+        var mesh=f.ToMesh(); try { var mm=Measure(m.name+"/mesh",mesh,1);output.rows.Add(mm); }
+        finally{Object.DestroyImmediate(mesh);} output.rows.Add(m);
+    }
+    static Metric Measure(string name,Mesh mesh,int capSubMesh)
+    {
+        var m = new Metric {name=name,vertices=mesh.vertexCount,triangles=mesh.triangles.Length/3};
+        var cap = new HashSet<int>(); var capEdges=new HashSet<(int,int)>();
+        object[] args={mesh,.00001f,null,null};
+        var counts=(Dictionary<(int,int),int>)typeof(FragmentDataTests)
+            .GetMethod("BuildGeometricEdgeCounts",PrivateStatic).Invoke(null,args);
+        int[] map=(int[])args[3];
+        for(int sm=capSubMesh;sm<mesh.subMeshCount;sm++) {
+            int[] t=mesh.GetTriangles(sm);m.capTriangles+=t.Length/3;
+            foreach(int v in t) cap.Add(v);
+            for(int i=0;i<t.Length;i+=3) for(int e=0;e<3;e++) {
+                int a=map[t[i+e]],b=map[t[i+(e+1)%3]];
+                if(a!=b)capEdges.Add(a<b?(a,b):(b,a));
+            }
+        }
+        m.capVertices=cap.Count;
+        foreach(var kv in counts) {
+            if(kv.Value==1){m.openEdges++;if(capEdges.Contains(kv.Key))m.capOpenEdges++;}
+            if(kv.Value>2)m.nonManifold++;
+        }
+        return m;
+    }
+    static void GuardRuntime(SkinnedMeshRenderer source,Vector3[] centers)
+    {
+        var go = new GameObject("TemporaryComparisonGuard");go.hideFlags=HideFlags.HideAndDontSave;
+        go.transform.SetPositionAndRotation(source.transform.position,source.transform.rotation);
+        go.transform.localScale=source.transform.lossyScale;
+        var r=go.AddComponent<SkinnedMeshRenderer>();
+        r.sharedMesh=Object.Instantiate(source.sharedMesh);r.sharedMaterials=source.sharedMaterials;
+        r.bones=source.bones;r.rootBone=source.rootBone;r.localBounds=source.localBounds;
+        var meshes = new HashSet<Mesh>{r.sharedMesh};
+        var random=UnityEngine.Random.state;
+        try {
+            for(int request=0;request<centers.Length;request++) {
+                UnityEngine.Random.InitState(42000+request);
+                var interior=new InteriorFractureOptions {enabled=true,maximumGeneratedFragments=8,
+                    targetFragmentWorldSize=.18f,jitterSeed=12345,maximumPlaneAttempts=6};
+                var result=Fragmenter.FractureSkinnedMeshLocalCage(r,Cage(centers[request],.22f,.28f),
+                    new SliceOptions(),interior,null,centers[request],Vector3.forward,100f,null,null,true);
+                var m=Measure("GuardRuntime/request"+(request+1)+"/body",r.sharedMesh,1);
+                m.succeeded=result.Succeeded; m.detail=result.CutBoundaryDiagnosticReport;output.rows.Add(m);
+                meshes.Add(r.sharedMesh);
+                int debris=0;
+                foreach(var d in result.DebrisRenderers) {
+                    var mesh=d.GetComponent<MeshFilter>().sharedMesh;meshes.Add(mesh);
+                    output.rows.Add(Measure("GuardRuntime/request"+(request+1)+"/debris"+debris++,mesh,1));
+                    Object.DestroyImmediate(d.gameObject);
+                }
+            }
+        } finally {
+            UnityEngine.Random.state=random;Object.DestroyImmediate(go);
+            foreach(var m in meshes)if(m!=null)Object.DestroyImmediate(m);
+        }
+    }
+}

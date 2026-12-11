@@ -1,0 +1,6 @@
+{
+    "name": "Capstone.Fragments.Runtime",
+    "rootNamespace": "Capstone.Fragments",
+    "references": [],
+    "autoReferenced": true
+}
