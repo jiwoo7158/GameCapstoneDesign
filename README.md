@@ -96,6 +96,102 @@ flowchart TD
 - 내부 파편의 최종 소속을 먼저 결정하고 실제 분리된 영역에 맞춰 본체를 재구성합니다.
 - 내부 접합면의 영역 처리와 재사용 가능한 원본 삼각형 복원을 연결합니다.
 
+## 캐릭터 손상과 애니메이션
+
+메시가 잘리는 순간의 연출에 그치지 않고, **실제로 남은 표면을 계측하여 캐릭터의 행동 상태를 갱신**합니다. 파괴 제어기는 결과를 전달하고, 캐릭터 시스템은 부위 손실 평가·기능 규칙·애니메이션·물리 반응을 담당합니다.
+
+![표면 손실 계측에서 부위 상태와 보행·사망 반응으로 이어지는 흐름](docs/images/character-damage-flow.svg)
+
+<sub>현재 구현의 상태 평가와 대표 반응을 설명하는 개념도입니다. 게임 실행 화면이 아닙니다.</sub>
+
+### 면적과 스키닝 가중치를 이용한 손실 평가
+
+절단하면 정점 수가 늘어날 수 있으므로 정점 개수만으로 부위 손상을 판단하지 않습니다. `SkinWeightCensus`는 **Bind Pose 공간의 삼각형 면적과 Bone Weight**를 이용해 본별로 남은 표면의 기여량을 계산합니다. 삼각형 면적을 세 정점에 나누고 각 정점의 본 가중치를 반영한 값을 누적합니다.
+
+- `BodyPartMap`으로 본과 머리·몸통·팔·손·다리·발 등의 부위를 대응시킵니다.
+- `BodyDamageModel`이 파괴 전 기준량을 보관하고, 파괴 후 남은 부위별 기여량과 비교하여 손실률을 계산합니다.
+- **새로 생성한 절단 단면은 계측에서 제외**하여 단면이 늘어난 만큼 원래 부위가 복구된 것으로 평가하지 않도록 합니다.
+- 부위별 임계값 외에도 중요 본의 손실과 본 길이 방향 구간의 단절을 평가하여 정상·손상·파괴 상태에 반영합니다.
+
+이는 남은 **스키닝 표면의 손실 지표**이며 실제 인체의 체적·질량 손실을 계산하는 모델은 아닙니다. 상태 임계값과 부위 대응은 캐릭터 설정에 따릅니다.
+
+### 손상 상태를 행동 가능 여부로 변환
+
+`BodyCapabilityRules`는 부위 상태를 이동 모드와 속도 배율, 팔·손 사용 가능 여부, 생존 상태로 변환합니다. 양쪽 지지 상태는 각 다리와 발 중 더 나쁜 상태를 기준으로 평가합니다.
+
+| 부위 상태 조건 | 기능 규칙의 결과 |
+|---|---|
+| 다리·발에 손상이나 파괴가 없음 | 일반 보행 `Walk` |
+| 한쪽 지지 부위가 손상됨 | `Walk` 유지, 이동 속도 배율 감소 |
+| 한쪽 지지 부위가 파괴되거나 양쪽이 손상됨 | 절뚝거림 `Limp` |
+| 양쪽 지지 부위가 파괴되거나 다리 절단 상태가 확인됨 | 기어가기 `Crawl` |
+| 팔 또는 손이 파괴됨 | 해당 팔·손의 사용 가능 상태에 반영 |
+| 머리 또는 몸통이 파괴됨 | 사망 상태, 이동 모드 `None` |
+
+사망 규칙은 이동 규칙보다 우선합니다. 이 표는 코드의 상태 변환을 설명하며, 공격 가능 플래그가 있다는 사실이 별도의 공격 AI 구현을 의미하지는 않습니다.
+
+### 애니메이션·이동·지면·물리 반응 연결
+
+| 구성 | 역할 |
+|---|---|
+| `BodyDamageAnimatorDriver` | 부위 상태, 이동 모드, 속도 배율, 생존·공격 가능 상태를 Animator 파라미터로 전달하고 설정된 레이어 가중치를 전환 |
+| `BodyDamageLocomotion` | 이동 입력과 현재 기능 상태를 조합하여 실제 이동에 반영 |
+| `HitRecoil` | 타격에 대한 캐릭터 충격 반응 |
+| `CrawlGrounding` · `LegStumpGrounding` | 기어가기와 다리 절단 상태의 지면 높이·자세 보정 |
+| `DetachedBoneHider` | 분리 상태의 본에 연결된 시각적 잔여 부분 처리 |
+| `BodyDamageRagdoll` | 사망 상태를 Rigidbody·관절 기반 래그돌로 연결 |
+
+휴머노이드마다 크기가 다른 점을 고려하여 `BodyScale`의 상대 신체 크기를 이동·지면 보정·래그돌 설정에 사용합니다. 애니메이션 전환과 물리 반응은 해당 Animator·Avatar·컴포넌트 설정이 갖춰진 캐릭터에서 연동됩니다.
+
+구현: [손실 계측](Assets/Scripts/CharacterDamage/Runtime/SkinWeightCensus.cs) · [상태 모델](Assets/Scripts/CharacterDamage/Runtime/BodyDamageModel.cs) · [기능 규칙](Assets/Scripts/CharacterDamage/Runtime/BodyCapabilities.cs) · [애니메이션 연동](Assets/Scripts/CharacterDamage/Runtime/BodyDamageAnimatorDriver.cs) · [래그돌](Assets/Scripts/CharacterDamage/Runtime/BodyDamageRagdoll.cs)
+
+## 파편 수명과 물리 관리
+
+파괴 알고리즘이 만든 파편을 **누가 소유하며, 언제 보존·휴면·복원·회수할지** 관리합니다. 멀어진 파편을 화면에서 숨기는 처리와 물리 오브젝트를 비활성화하는 처리, 최종 회수·삭제를 서로 구분합니다.
+
+![Active와 Dormant의 복원 관계 및 Retired 이후 선택적 삭제 흐름](docs/images/fragment-lifecycle.svg)
+
+<sub>가시성 정책과 파편 수명 전이를 설명하는 개념도입니다. 휴면과 회수는 각각의 허용 조건과 설정을 만족할 때 적용됩니다.</sub>
+
+### 파괴 결과의 등록과 소유권
+
+`FragmentRegistrationBridge`는 분리된 오브젝트의 Rigidbody·MeshFilter·Collider를 확인한 뒤 `FragmentManager`에 등록합니다. 캐릭터 계층에서 분리되었는지, 실제로 사용할 수 있는 동적 물리 파편인지 검사하며, **파괴 과정에서 만든 메시·질량·속도·콜라이더를 유지**합니다.
+
+파편에는 생성 적·영역·파괴 요청의 식별 정보가 연결됩니다. 이미 등록된 파편의 중복 등록이나 다른 관리자가 소유한 파편의 재등록을 차단하여 소유권을 구분합니다.
+
+### 숨김·휴면·회수의 차이
+
+| 처리 | 실제 동작 | 보존·복원 관계 |
+|---|---|---|
+| 렌더러 숨김 | 거리·시야 정책에 따라 Renderer 표시를 제어 | 오브젝트의 비활성화·삭제와 별개 |
+| `Active` → `Dormant` | 허용된 파편의 GameObject 비활성화 | 등록과 기하 데이터를 보존하며 복원 가능 |
+| `Dormant` → `Active` | 재접근 또는 시야 복귀 조건에서 활성화 | 기존 파편을 다시 사용 |
+| `Active` / `Dormant` → `Retired` | 관리자 등록 해제와 비활성화 | 일반 휴면 복원 경로에서 제외 |
+| 회수 후 선택적 삭제 | 삭제 옵션이 켜진 경우 대기열에서 처리 | 삭제 전 소유권·등록 버전과 상태를 재확인 |
+
+숨김과 표시에는 서로 다른 거리 기준을 사용하여 경계 부근에서 상태가 반복 전환되는 것을 줄입니다. 휴면 객체도 정책 평가 대상에 남겨 두어, 비활성화됐다는 이유로 복원 검사에서 빠지지 않도록 합니다.
+
+### 물리 상태를 고려한 장식용 파편 휴면
+
+현재 가시성 정책의 휴면은 모든 절단 파편에 일괄 적용되지 않습니다. **독립된 루트 오브젝트의 BoxCollider 등 지원 구조와 명시적인 휴면 허용 조건**을 만족하는 장식용 파편을 대상으로 합니다.
+
+- 물리 본체가 수면 상태이고, 지정된 거리·시야·관찰 시간 조건을 만족하는지 확인합니다.
+- 지정한 정적 바닥의 지지 상태와 주변 Collider를 검사합니다. 다른 오브젝트를 지지하거나 간섭할 가능성이 있으면 휴면을 차단합니다.
+- 주변 검사 버퍼가 가득 차서 안전 여부를 확정할 수 없는 경우에도 휴면시키지 않습니다.
+- 차단된 대상에는 재시도 간격을 적용하고, 복원한 프레임에 즉시 다시 휴면·일반 회수하는 전환을 막습니다.
+
+이 조건은 지원되는 장식용 파편의 안전한 비활성화를 위한 제한입니다. 일반적인 MeshCollider 파편 전체의 물리 계산을 중단한다는 의미는 아닙니다.
+
+### 조건부 회수와 작업량 제한
+
+`FragmentDecorativeRetirement`는 선택한 정책에 따라 수명, 화면 밖 체류, 플레이어 거리, 선형·각속도와 안정 조건을 평가합니다. 회수 허용 여부를 별도로 확인하고 **틱당 검사 수와 회수 수**를 제한합니다. 수명만 사용하는 모드와 여러 조건을 조합하는 모드를 구분합니다.
+
+`FragmentLifecycleController`는 실제 등록 해제와 상태 전환을 담당합니다. 선택적 삭제는 프레임별 예산이 있는 대기열에서 진행하고, 대기 중인 오브젝트가 재사용·재등록되었다면 오래된 삭제 요청이 해당 오브젝트를 제거하지 않도록 확인합니다. 생성 메시의 수명은 `GeneratedFragmentMeshOwner`가 관리합니다.
+
+이 구성은 한 번에 처리하는 작업 수를 제어하기 위한 기능입니다. 구체적인 FPS 향상이나 최대 파편 수는 실행 조건에 따라 달라지며, 여기서 성능 수치를 보장하지 않습니다.
+
+구현: [파편 등록](Assets/Scripts/Fragments/FragmentFoundation/Runtime/FragmentRegistrationBridge.cs) · [가시성·휴면 정책](Assets/Scripts/Fragments/FragmentPolicy_Unity6_v3_DecorativeDormancy_20261014/Runtime/FragmentVisibilityPolicy.cs) · [조건부 회수](Assets/Scripts/Fracture/FragmentDecorativeRetirement.cs) · [수명 전이·삭제](Assets/Scripts/Fragments/FragmentFoundation/Runtime/FragmentLifecycleController.cs) · [생성 메시 소유권](Packages/com.dgreenheck.openfracture/Runtime/Scripts/Fragment/GeneratedFragmentMeshOwner.cs)
+
 ## 통합 시연 — FinalScene
 
 [FinalScene](Assets/Scenes/FinalScene.unity)에서 세 시스템을 함께 확인할 수 있습니다.
@@ -173,14 +269,20 @@ Packages/com.dgreenheck.openfracture/
 | 내부 파편화 | [JitteredGridFragmenter.cs](Packages/com.dgreenheck.openfracture/Runtime/Scripts/Fragment/JitteredGridFragmenter.cs) |
 | 본체 재구성 | [GeometryReconciler.cs](Packages/com.dgreenheck.openfracture/Runtime/Scripts/Fragment/GeometryReconciler.cs) |
 | 부위 상태·애니메이션 | [BodyDamageModel.cs](Assets/Scripts/CharacterDamage/Runtime/BodyDamageModel.cs), [BodyDamageAnimatorDriver.cs](Assets/Scripts/CharacterDamage/Runtime/BodyDamageAnimatorDriver.cs) |
+| 표면 손실·행동 규칙 | [SkinWeightCensus.cs](Assets/Scripts/CharacterDamage/Runtime/SkinWeightCensus.cs), [BodyCapabilities.cs](Assets/Scripts/CharacterDamage/Runtime/BodyCapabilities.cs) |
+| 이동·사망 물리 | [BodyDamageLocomotion.cs](Assets/Scripts/CharacterDamage/Runtime/BodyDamageLocomotion.cs), [BodyDamageRagdoll.cs](Assets/Scripts/CharacterDamage/Runtime/BodyDamageRagdoll.cs) |
 | 파편 수명 관리 | [FragmentLifecycleController.cs](Assets/Scripts/Fragments/FragmentFoundation/Runtime/FragmentLifecycleController.cs) |
+| 파편 가시성·휴면 | [FragmentVisibilityPolicy.cs](Assets/Scripts/Fragments/FragmentPolicy_Unity6_v3_DecorativeDormancy_20261014/Runtime/FragmentVisibilityPolicy.cs) |
+| 파편 조건부 회수 | [FragmentDecorativeRetirement.cs](Assets/Scripts/Fracture/FragmentDecorativeRetirement.cs) |
 
 ## 기술 문서
 
 - [국소 파괴 시스템 개발 종합 보고서](Assets/Docs/HanJiwoo/국소_파괴_시스템_개발_종합_보고서.md)
 - [독립 절단·단면·경계 최적화 발표 자료](Assets/Docs/HanJiwoo/14주차발표ppt자료.md)
 - [파트별 담당 범위](Assets/Docs/파트%20분배.md)
+- [파괴 상태 캐릭터 설계·구현 기록](Assets/Docs/CharacterDamage/파괴%20상태%20캐릭터%200~3단계.md)
 - [파편 기반 시스템](Assets/Scripts/Fragments/FragmentFoundation)
+- [장식용 파편 휴면 정책과 적용 조건](Assets/Scripts/Fragments/FragmentPolicy_Unity6_v3_DecorativeDormancy_20261014/START_HERE_KO.md)
 
 개발 기록은 작성 당시의 구현과 측정 조건을 포함합니다. 현재 동작을 확인할 때는 런타임 소스를 함께 참고하세요.
 

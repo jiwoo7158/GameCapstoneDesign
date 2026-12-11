@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="580" viewBox="0 0 1400 580" role="img" aria-labelledby="title desc">
+  <title id="title">파편 가시성·휴면·회수와 삭제의 구분</title>
+  <desc id="desc">파편은 Active와 Dormant 사이를 오가며 보존된다. 허용된 회수는 Active 또는 Dormant에서 등록을 해제하고 Retired로 전환한다. 삭제 옵션이 켜진 경우 프레임 예산이 있는 대기열에서 삭제한다. 렌더러 숨김은 이러한 수명 상태와 별개이다.</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#62d7b5"/></marker></defs>
+  <rect width="1400" height="580" rx="20" fill="#101f28"/>
+  <g font-family="Malgun Gothic, Noto Sans KR, Arial, sans-serif">
+    <text x="34" y="43" fill="#ecfff8" font-size="25" font-weight="700">파편 보존과 최종 회수를 구분하는 수명 관리</text>
+    <text x="34" y="76" fill="#adc8c1" font-size="17">가시성 제어 · 복원 가능한 휴면 · 등록 해제와 선택적 삭제</text>
+    <path d="M215 145V108H1185V145" fill="none" stroke="#62d7b5" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="700" y="100" fill="#b3dfcf" text-anchor="middle" font-size="16">활성 파편도 허용된 회수 정책에 따라 최종 회수</text>
+    <g stroke-width="2">
+      <rect x="50" y="147" width="330" height="127" rx="12" fill="#18364a" stroke="#70baf1"/>
+      <rect x="535" y="147" width="330" height="127" rx="12" fill="#193d35" stroke="#62d7b5"/>
+      <rect x="1020" y="147" width="330" height="127" rx="12" fill="#303744" stroke="#a9b4c7"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="215" y="188" fill="#bee5ff" font-size="26" font-weight="700">Active</text>
+      <text x="215" y="223" fill="#c5d9e6" font-size="18">관리자 등록 · 활성 오브젝트</text>
+      <text x="215" y="253" fill="#c5d9e6" font-size="18">기존 물리 상태 유지</text>
+      <text x="700" y="188" fill="#adf5d7" font-size="26" font-weight="700">Dormant</text>
+      <text x="700" y="223" fill="#c5e7db" font-size="18">등록과 기하 데이터 보존</text>
+      <text x="700" y="253" fill="#c5e7db" font-size="18">GameObject 비활성화</text>
+      <text x="1185" y="188" fill="#e2e8f2" font-size="26" font-weight="700">Retired</text>
+      <text x="1185" y="223" fill="#cbd2df" font-size="18">등록 해제 · 최종 회수</text>
+      <text x="1185" y="253" fill="#cbd2df" font-size="18">휴면 복원 경로와 분리</text>
+    </g>
+    <g stroke="#62d7b5" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+      <path d="M380 187H531"/><path d="M535 247H384"/><path d="M865 210H1016"/>
+      <path d="M1185 274V315"/>
+    </g>
+    <g text-anchor="middle" fill="#b9ddd0" font-size="16">
+      <text x="457" y="174">휴면 조건 충족</text>
+      <text x="457" y="236">재접근·시야 복귀</text>
+      <text x="942" y="195">회수 정책 통과</text>
+    </g>
+    <rect x="1020" y="321" width="330" height="63" rx="10" fill="#25313d" stroke="#8094a7"/>
+    <text x="1185" y="346" text-anchor="middle" fill="#dce7ef" font-size="18" font-weight="700">선택적 삭제 대기열</text>
+    <text x="1185" y="370" text-anchor="middle" fill="#b9cad4" font-size="16">프레임 예산 · 등록 버전 확인</text>
+    <g stroke="#365348" fill="#162d2b">
+      <rect x="50" y="418" width="400" height="112" rx="11"/>
+      <rect x="500" y="418" width="400" height="112" rx="11"/>
+      <rect x="950" y="418" width="400" height="112" rx="11"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="250" y="451" fill="#d3f5e8" font-size="21" font-weight="700">렌더러 숨김</text>
+      <text x="250" y="482" fill="#b6d6c9" font-size="17">객체 비활성화·삭제와 별도 처리</text>
+      <text x="250" y="509" fill="#b6d6c9" font-size="17">숨김·표시 거리와 시야 보호</text>
+      <text x="700" y="451" fill="#d3f5e8" font-size="21" font-weight="700">휴면 안전 조건</text>
+      <text x="700" y="482" fill="#b6d6c9" font-size="17">허용 마커 · 지원 구조 · Sleep</text>
+      <text x="700" y="509" fill="#b6d6c9" font-size="17">지정 바닥 · 거리·시야 · 주변 Collider</text>
+      <text x="1150" y="451" fill="#d3f5e8" font-size="21" font-weight="700">작업량 제한</text>
+      <text x="1150" y="482" fill="#b6d6c9" font-size="17">틱당 검사·회수 수 제한</text>
+      <text x="1150" y="509" fill="#b6d6c9" font-size="17">차단 후 재시도 간격 · 삭제 예산</text>
+    </g>
+    <text x="50" y="560" fill="#8ea99e" font-size="16">현재 정책과 수명 전이를 요약한 개념도입니다. 휴면·회수는 대상의 허용 조건과 설정에 따라 적용됩니다.</text>
+  </g>
+</svg>
