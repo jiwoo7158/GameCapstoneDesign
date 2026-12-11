@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="360" viewBox="0 0 1400 360" role="img" aria-labelledby="title desc">
+  <title id="title">파괴 정보의 흐름으로 연결되는 세 가지 시스템</title>
+  <desc id="desc">충돌 정보를 국소 파괴 시스템이 받아 본체 메시와 파괴 정보는 캐릭터 상태 시스템으로, 파편 메시와 등록 정보는 파편 관리 시스템으로 전달한다.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64b5ff"/></marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#51d7ad"/></marker>
+  </defs>
+  <rect width="1400" height="360" rx="20" fill="#101b29"/>
+  <g font-family="Malgun Gothic, Noto Sans KR, Arial, sans-serif">
+    <rect x="32" y="120" width="210" height="120" rx="12" fill="#1b2d43" stroke="#64b5ff" stroke-width="2"/>
+    <text x="137" y="165" fill="#eff6ff" text-anchor="middle" font-size="25" font-weight="700">충돌 입력</text>
+    <text x="137" y="199" fill="#b8c9dd" text-anchor="middle" font-size="17">위치 · 방향 · 투사체 특성</text>
+    <path d="M242 180H300" stroke="#64b5ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <rect x="318" y="65" width="430" height="230" rx="12" fill="#182e46" stroke="#64b5ff" stroke-width="2"/>
+    <text x="533" y="113" fill="#eff6ff" text-anchor="middle" font-size="27" font-weight="700">동적·국소 파괴</text>
+    <text x="533" y="158" fill="#bdd5ee" text-anchor="middle" font-size="20">Pose 매핑 · 표면 전파 · 유한 케이지</text>
+    <text x="533" y="195" fill="#bdd5ee" text-anchor="middle" font-size="20">독립 절단 · 독립 단면</text>
+    <text x="533" y="232" fill="#bdd5ee" text-anchor="middle" font-size="20">파편 분할 · 최종 본체 재구성</text>
+    <path d="M748 130H825V95H880" fill="none" stroke="#64b5ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <path d="M748 230H825V265H880" fill="none" stroke="#51d7ad" stroke-width="3" marker-end="url(#arrow-green)"/>
+    <rect x="900" y="32" width="466" height="126" rx="12" fill="#1b2d43" stroke="#64b5ff" stroke-width="2"/>
+    <text x="1133" y="72" fill="#eff6ff" text-anchor="middle" font-size="24" font-weight="700">본체 메시 + 파괴 정보</text>
+    <text x="1133" y="107" fill="#bdd5ee" text-anchor="middle" font-size="20">부위 손상 · 이동 · 애니메이션 · 래그돌</text>
+    <text x="1133" y="137" fill="#80b8e9" text-anchor="middle" font-size="17">파괴 상태 캐릭터 시스템</text>
+    <rect x="900" y="202" width="466" height="126" rx="12" fill="#18312f" stroke="#51d7ad" stroke-width="2"/>
+    <text x="1133" y="242" fill="#effff9" text-anchor="middle" font-size="24" font-weight="700">파편 메시 + 등록 정보</text>
+    <text x="1133" y="277" fill="#bce4d8" text-anchor="middle" font-size="20">가시성 · 휴면 · 복원 · 조건부 회수</text>
+    <text x="1133" y="307" fill="#73d7b8" text-anchor="middle" font-size="17">파편 수명·물리 관리 시스템</text>
+  </g>
+</svg>
